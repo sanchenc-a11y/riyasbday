@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap');
+
+:root {
+    --main-bg: #f6e0ee;
+    --magenta: #861370;
+    --lavender: #ecd2fa;
+    --cream: #faf6f0;
+    --text-dark: #4a2342;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--main-bg);
+    color: var(--text-dark);
+    text-align: center;
+    min-height: 100vh;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 2.4rem;
+    color: var(--magenta);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--magenta);
+    opacity: 0.75;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* --- Envelopes Page --- */
+.envelopes-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.envelope {
+    position: relative;
+    width: 240px;
+    height: 150px;
+    background-color: var(--cream);
+    border: 2px solid var(--magenta);
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(134, 19, 112, 0.09);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(134, 19, 112, 0.16);
+}
+
+/* Magenta flap outline */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-top: 74px solid var(--magenta);
+}
+
+/* Lavender flap fill */
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-top: 70px solid var(--lavender);
+}
+
+/* Tiny heart wax seal */
+.wax-seal {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    background-color: var(--magenta);
+    color: var(--cream);
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 12;
+    box-shadow: 0 2px 6px rgba(134, 19, 112, 0.25);
+}
+
+.envelope-text {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    padding: 0 14px;
+    color: var(--magenta);
+    font-weight: 600;
+    font-size: 0.92rem;
+    z-index: 10;
+}
+
+/* --- Individual Letter Pages --- */
+.letter-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+.letter-card {
+    background-color: var(--cream);
+    width: 100%;
+    max-width: 620px;
+    padding: 50px 45px;
+    border: 2px solid var(--magenta);
+    border-radius: 20px;
+    box-shadow: 0 14px 35px rgba(134, 19, 112, 0.1), 0 0 0 8px var(--lavender);
+    text-align: left;
+    line-height: 1.85;
+    font-size: 1.02rem;
+    margin-bottom: 35px;
+}
+
+.letter-card h1 {
+    font-size: 1.9rem;
+    font-style: italic;
+    text-align: center;
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    border-bottom: 2px solid var(--lavender);
+}
+
+.letter-card p {
+    margin-bottom: 18px;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--magenta);
+}
+
+/* --- Back Button --- */
+.back-btn {
+    display: inline-block;
+    background-color: var(--cream);
+    color: var(--magenta);
+    border: 1.5px solid var(--magenta);
+    padding: 11px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(134, 19, 112, 0.08);
+    transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+    background-color: var(--magenta);
+    color: var(--cream);
+    box-shadow: 0 0 0 5px var(--lavender);
+}
